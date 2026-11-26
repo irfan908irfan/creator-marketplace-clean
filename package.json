@@ -1,0 +1,8 @@
+{
+  "name": "creator-marketplace-backend",
+  "version": "1.0.0",
+  "main": "test-run.js",
+  "dependencies": {
+    "mongoose": "^8.0.0"
+  }
+}
