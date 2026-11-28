@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Marketplace</title>
+<style>body{font-family:sans-serif;padding:16px}input,button{padding:10px;font-size:16px}.card{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:10px}</style>
+</head><body>
+<h2>Creator Marketplace - Multi-Tenant SaaS</h2>
+<p>Dukaan ka slug likho, jaise <b>default-tenant</b></p>
+<input id="slug" value="default-tenant">
+<button onclick="load()">Dukaan Kholo</button>
+<h3 id="store"></h3><div id="list">Products yahan aayenge...</div>
+<script>
+async function load(){
+  let slug=document.getElementById('slug').value.trim();
+    let s=await fetch('/api/store/'+slug).then(r=>r.json()).catch(e=>({error:String(e)}));
+      document.getElementById('store').innerText = s.store?.storeName || s.store?.name || slug;
+        let p=await fetch('/api/products?tenantId='+slug, {headers:{'x-tenant-id':slug}}).then(r=>r.json()).catch(e=>({error:String(e)}));
+          let arr = p.products || p.data || p || [];
+            if(!Array.isArray(arr)) arr=[arr];
+              document.getElementById('list').innerHTML = arr.map(x=>`<div class="card"><b>${x.title||x.name||'Product'}</b><br>Rs ${x.price||''}<br>${x.description||''}</div>`).join('') || 'Is dukaan me abhi product nahi hai';
+              }
+              load();
+              </script></body></html>
