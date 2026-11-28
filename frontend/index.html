@@ -1,20 +1,101 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creator Marketplace</title>
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f5f5f5}
-.box{background:white;padding:30px;border-radius:10px;max-width:400px;margin:auto}
-a{display:block;margin:10px;padding:14px;background:black;color:white;text-decoration:none;border-radius:5px}
-a.white{background:white;color:black;border:1px solid black}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f7fb;color:#111}
+header{background:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0}
+.logo{font-weight:900;font-size:22px} .logo span{color:#6c5ce7}
+nav a{margin:0 10px;text-decoration:none;color:#333;font-weight:600}
+.btn{background:#6c5ce7;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn2{background:#111;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.hero{max-width:1000px;margin:40px auto;padding:0 20px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1} .hero h1 span{color:#6c5ce7}
+.hero p{margin:16px 0 22px;color:#555;font-size:17px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1000px;margin:20px auto;padding:0 20px}
+.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+.card h3{margin-bottom:8px} .card p{color:#666;font-size:14px;line-height:1.5}
+.creators{max-width:1000px;margin:30px auto;padding:0 20px}
+.person{background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.avatar{width:56px;height:56px;border-radius:50%;background:#6c5ce7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.tag{background:#eef0ff;color:#6c5ce7;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px}
+.box{background:#fff;width:100%;max-width:420px;padding:24px;border-radius:20px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0}
+.dash{display:none;max-width:1000px;margin:30px auto;padding:0 20px}
+.stat{background:#111;color:#fff;padding:20px;border-radius:18px}
+@media(max-width:700px){.cards{grid-template-columns:1fr} .hero h1{font-size:32px} nav{display:none}}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>Creator Marketplace</h1>
-<p>Brands aur Creators ko jorne wali jagah</p>
-<a href="login.html">Login</a>
-<a class="white" href="signup.html">Signup</a>
+
+<header>
+<div class="logo">Creator<span>Marketplace</span></div>
+<nav><a href="#">Home</a><a href="#">Creators</a><a href="#">Brands</a></nav>
+<div><button class="btn2" onclick="openLogin()">Login</button> <button class="btn" onclick="openLogin()">Signup</button></div>
+</header>
+
+<div id="home">
+<div class="hero">
+<h1>Brands aur Creators ko <span>jorne wali jagah</span></h1>
+<p>Apne liye sahi creator dhoondo, deal karo aur campaign chalao — sab ek jagah.</p>
+<button class="btn" onclick="openLogin()">Get Started →</button>
 </div>
+
+<div class="cards">
+<div class="card"><h3>🎯 For Brands</h3><p>Apni product ke liye best creators dhoondo, unki reach aur price dekho.</p></div>
+<div class="card"><h3>⭐ For Creators</h3><p>Apna profile banao, brands se deals lo aur paise kamao.</p></div>
+<div class="card"><h3>🚀 Fast Deals</h3><p>Chat, deal aur payment — sab kuch asaan aur safe.</p></div>
+</div>
+
+<div class="creators">
+<h2 style="margin-bottom:12px">Top Creators</h2>
+<div class="person"><div class="avatar">A</div><div><b>Ayesha Khan</b><br><span class="tag">Instagram • 120K</span> <span class="tag">Rs. 15,000 / post</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
+<div class="person"><div class="avatar" style="background:#00b894">U</div><div><b>Usman Ali</b><br><span class="tag">YouTube • 85K</span> <span class="tag">Rs. 20,000 / video</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
+<div class="person"><div class="avatar" style="background:#e17055">M</div><div><b>Mahnoor</b><br><span class="tag">TikTok • 250K</span> <span class="tag">Rs. 10,000 / video</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
+</div>
+</div>
+
+<div id="dash" class="dash">
+<h1>Welcome back! 👋</h1>
+<p style="color:#666;margin:8px 0 18px">Ye tumhara demo dashboard hai.</p>
+<div class="cards">
+<div class="stat"><h3>Rs. 45,000</h3><p>Total Earnings</p></div>
+<div class="stat" style="background:#6c5ce7"><h3>12</h3><p>Active Deals</p></div>
+<div class="stat" style="background:#00b894"><h3>8</h3><p>New Messages</p></div>
+</div>
+<div class="card"><h3>Recent Deal</h3><p style="margin-top:8px">Brand: Glow Skin • Rs. 15,000 • Status: <b style="color:green">Accepted</b></p><br><button class="btn" onclick="alert('Demo: Chat khul jayegi jab backend lagega')">View Deal</button> <button class="btn2" onclick="logout()">Logout</button></div>
+</div>
+
+<div id="loginModal" class="modal">
+<div class="box">
+<h2>Welcome Back</h2>
+<p style="color:#666;font-size:14px;margin:6px 0">Demo ke liye kuch bhi likh do, khul jayega.</p>
+<input id="email" placeholder="Email likho">
+<input type="password" placeholder="Password likho">
+<button class="btn" style="width:100%;margin-top:10px" onclick="login()">Login / Signup</button>
+<button style="width:100%;margin-top:10px;padding:10px;border:0;background:#eee;border-radius:999px" onclick="closeLogin()">Band karo</button>
+</div>
+</div>
+
+<script>
+function openLogin(){document.getElementById('loginModal').style.display='flex'}
+function closeLogin(){document.getElementById('loginModal').style.display='none'}
+function login(){
+let e=document.getElementById('email').value;
+if(!e){alert('Pehle email likho');return}
+closeLogin();
+document.getElementById('home').style.display='none';
+document.getElementById('dash').style.display='block';
+window.scrollTo(0,0);
+}
+function logout(){
+document.getElementById('dash').style.display='none';
+document.getElementById('home').style.display='block';
+}
+</script>
 </body>
-</html>
+                    </html>
