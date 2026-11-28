@@ -3,99 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creator Marketplace</title>
+<title>CreatorMall - Discover Unique Creations</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f6f7fb;color:#111}
-header{background:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0}
-.logo{font-weight:900;font-size:22px} .logo span{color:#6c5ce7}
-nav a{margin:0 10px;text-decoration:none;color:#333;font-weight:600}
-.btn{background:#6c5ce7;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-.btn2{background:#111;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-.hero{max-width:1000px;margin:40px auto;padding:0 20px;text-align:center}
-.hero h1{font-size:42px;line-height:1.1} .hero h1 span{color:#6c5ce7}
-.hero p{margin:16px 0 22px;color:#555;font-size:17px}
-.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1000px;margin:20px auto;padding:0 20px}
-.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
-.card h3{margin-bottom:8px} .card p{color:#666;font-size:14px;line-height:1.5}
-.creators{max-width:1000px;margin:30px auto;padding:0 20px}
-.person{background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.avatar{width:56px;height:56px;border-radius:50%;background:#6c5ce7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-.tag{background:#eef0ff;color:#6c5ce7;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px}
-.box{background:#fff;width:100%;max-width:420px;padding:24px;border-radius:20px}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0}
-.dash{display:none;max-width:1000px;margin:30px auto;padding:0 20px}
-.stat{background:#111;color:#fff;padding:20px;border-radius:18px}
-@media(max-width:700px){.cards{grid-template-columns:1fr} .hero h1{font-size:32px} nav{display:none}}
+body{background:#f6f5ff;color:#111}
+header{background:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0001}
+.logo{font-weight:900;font-size:20px;color:#6d28d9} .logo span{color:#111}
+.search{flex:1;margin:0 12px;background:#f1f0ff;padding:9px 12px;border-radius:20px;border:1px solid #e5e0ff}
+nav{display:none;gap:16px;font-weight:700;font-size:13px}
+.btn{background:#111;color:#fff;padding:9px 16px;border-radius:20px;border:0;font-weight:700}
+.hero{margin:14px;background:linear-gradient(90deg,#4f46e5,#7c3aed);border-radius:18px;padding:22px;color:white;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.hero h1{font-size:28px;line-height:1.1;max-width:280px}
+.hero p{font-size:13px;opacity:.9;margin:10px 0}
+.hero button{background:white;color:#4f46e5;border:0;padding:10px 18px;border-radius:20px;font-weight:800}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff3}
+.section{background:white;margin:12px;border-radius:16px;padding:16px}
+.section h3{font-size:17px;margin-bottom:12px}
+.stores{display:flex;gap:12px;overflow:auto;padding-bottom:4px}
+.store{min-width:78px;text-align:center;font-size:12px;font-weight:700}
+.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:18px;margin:0 auto 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid #eee;border-radius:14px;overflow:hidden;background:white}
+.card img{width:100%;height:130px;object-fit:cover}
+.card-body{padding:10px} .price{color:#6d28d9;font-weight:900} .old{text-decoration:line-through;color:#999;font-size:12px}
+.add{width:100%;background:#6d28d9;color:white;border:0;padding:9px;border-radius:20px;font-weight:800;margin-top:8px}
+.flex{display:flex;gap:12px;flex-wrap:wrap} .box{flex:1;min-width:280px;background:white;border-radius:16px;padding:16px}
+.wallet{background:#ecfdf5;border:1px solid #a7f3d0} .admin{background:#111;color:white}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
+.purple{background:#6d28d9;color:white;border:0;padding:12px;border-radius:12px;width:100%;font-weight:800}
+@media(min-width:700px){nav{display:flex} .hero h1{font-size:42px;max-width:450px} .hero img{width:220px;height:220px}}
 </style>
 </head>
 <body>
+<header><div class="logo">🛍️ Creator<span>Mall</span></div><input class="search" placeholder="🔍 Search products..."><nav><span>Stores</span><span>Categories</span><span>Deals</span></nav><button class="btn" onclick="showLogin()">Login</button></header>
 
-<header>
-<div class="logo">Creator<span>Marketplace</span></div>
-<nav><a href="#">Home</a><a href="#">Creators</a><a href="#">Brands</a></nav>
-<div><button class="btn2" onclick="openLogin()">Login</button> <button class="btn" onclick="openLogin()">Signup</button></div>
-</header>
+<div class="hero"><div><h1>Discover Unique Creations from Amazing Creators</h1><p>Shop from multiple creators in one place</p><button onclick="document.getElementById('stores').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400"></div>
 
-<div id="home">
-<div class="hero">
-<h1>Brands aur Creators ko <span>jorne wali jagah</span></h1>
-<p>Apne liye sahi creator dhoondo, deal karo aur campaign chalao — sab ek jagah.</p>
-<button class="btn" onclick="openLogin()">Get Started →</button>
-</div>
+<div class="section" id="stores"><h3>Top Creator Stores</h3><div class="stores">
+<div class="store"><div class="avatar" style="background:#111">TC</div>TechCraft</div>
+<div class="store"><div class="avatar" style="background:#ec4899">FH</div>Fashion Hub</div>
+<div class="store"><div class="avatar" style="background:#059669">AZ</div>ArtZone</div>
+<div class="store"><div class="avatar" style="background:#dc2626">HD</div>HomeDeco</div>
+<div class="store"><div class="avatar" style="background:#7c3aed">GS</div>GameStore</div>
+<div class="store"><div class="avatar" style="background:#ea580c">BW</div>Beauty World</div>
+</div></div>
 
-<div class="cards">
-<div class="card"><h3>🎯 For Brands</h3><p>Apni product ke liye best creators dhoondo, unki reach aur price dekho.</p></div>
-<div class="card"><h3>⭐ For Creators</h3><p>Apna profile banao, brands se deals lo aur paise kamao.</p></div>
-<div class="card"><h3>🚀 Fast Deals</h3><p>Chat, deal aur payment — sab kuch asaan aur safe.</p></div>
-</div>
+<div class="section"><h3>🔥 Best Sellers</h3><div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400"><div class="card-body"><b>Wireless Earbuds</b><br>⭐ 4.9 (2.3k)<br><span class="price">$49.99</span> <span class="old">$89.99</span><br><small>TechCraft • In Stock</small><button class="add" onclick="addCart(this)">Add to Cart</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><div class="card-body"><b>Smart Watch</b><br>⭐ 4.8 (1.8k)<br><span class="price">$89.99</span> <span class="old">$129.99</span><br><small>TechCraft • In Stock</small><button class="add" onclick="addCart(this)">Add to Cart</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400"><div class="card-body"><b>Smart Watch Pro</b><br>⭐ 5.0<br><span class="price">$129.99</span><br><small>GameStore</small><button class="add" onclick="addCart(this)">Add to Cart</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"><div class="card-body"><b>Laptop Stand</b><br>⭐ 4.7<br><span class="price">$39.99</span><br><small>TechCraft</small><button class="add" onclick="addCart(this)">Add to Cart</button></div></div>
+</div></div>
 
-<div class="creators">
-<h2 style="margin-bottom:12px">Top Creators</h2>
-<div class="person"><div class="avatar">A</div><div><b>Ayesha Khan</b><br><span class="tag">Instagram • 120K</span> <span class="tag">Rs. 15,000 / post</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
-<div class="person"><div class="avatar" style="background:#00b894">U</div><div><b>Usman Ali</b><br><span class="tag">YouTube • 85K</span> <span class="tag">Rs. 20,000 / video</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
-<div class="person"><div class="avatar" style="background:#e17055">M</div><div><b>Mahnoor</b><br><span class="tag">TikTok • 250K</span> <span class="tag">Rs. 10,000 / video</span></div><button class="btn" style="margin-left:auto" onclick="openLogin()">Hire</button></div>
-</div>
+<div class="flex">
+<div class="box"><h3>🛒 Your Cart (<span id="count">0</span>)</h3><div id="cartItems">Cart khali hai. Upar se Add to Cart dabao.</div><br><input placeholder="Coupon Code: WELCOME20"><button class="purple" onclick="alert('Coupon Applied! 20% OFF')">Apply Coupon</button><h3 style="margin-top:12px">Total: $<span id="total">0</span></h3><button class="purple" onclick="alert('Order Placed! Tracking ID: TRK123456')">Proceed to Checkout</button></div>
+
+<div class="box"><h3>Checkout</h3><input placeholder="Full Name"><input placeholder="Shipping Address - Bahawalpur"><select><option>JazzCash</option><option>Easypaisa</option><option>COD - Cash on Delivery</option><option>Stripe / Card</option></select><button class="purple" onclick="alert('Payment Successful!')">Pay Now</button><br><br><h3>📦 Order Tracking</h3><p>✅ Order Placed<br>✅ Confirmed<br>🚚 Shipped - Tracking: TRK123456<br>⏳ Delivered</p></div>
 </div>
 
-<div id="dash" class="dash">
-<h1>Welcome back! 👋</h1>
-<p style="color:#666;margin:8px 0 18px">Ye tumhara demo dashboard hai.</p>
-<div class="cards">
-<div class="stat"><h3>Rs. 45,000</h3><p>Total Earnings</p></div>
-<div class="stat" style="background:#6c5ce7"><h3>12</h3><p>Active Deals</p></div>
-<div class="stat" style="background:#00b894"><h3>8</h3><p>New Messages</p></div>
-</div>
-<div class="card"><h3>Recent Deal</h3><p style="margin-top:8px">Brand: Glow Skin • Rs. 15,000 • Status: <b style="color:green">Accepted</b></p><br><button class="btn" onclick="alert('Demo: Chat khul jayegi jab backend lagega')">View Deal</button> <button class="btn2" onclick="logout()">Logout</button></div>
+<div class="flex">
+<div class="box wallet"><h3>💰 Creator Wallet</h3><p>Available Balance</p><h1>$1,230.75</h1><p>Pending: $450.00<br>Payout: $800.00<br>Refunded: $22.00</p><button class="purple" style="background:#059669" onclick="alert('Payout Request Sent!')">Request Payout</button></div>
+<div class="box admin"><h3>📊 Admin Dashboard</h3><p>Total Sales: <b>$256,430</b></p><p>Total Orders: <b>2,847</b></p><p>Creators: <b>842</b></p><p>Commission: <b>$18,915</b></p><p style="color:#4ade80">📈 Sales Growing +24%</p></div>
 </div>
 
-<div id="loginModal" class="modal">
-<div class="box">
-<h2>Welcome Back</h2>
-<p style="color:#666;font-size:14px;margin:6px 0">Demo ke liye kuch bhi likh do, khul jayega.</p>
-<input id="email" placeholder="Email likho">
-<input type="password" placeholder="Password likho">
-<button class="btn" style="width:100%;margin-top:10px" onclick="login()">Login / Signup</button>
-<button style="width:100%;margin-top:10px;padding:10px;border:0;background:#eee;border-radius:999px" onclick="closeLogin()">Band karo</button>
-</div>
-</div>
+<div class="section" id="loginBox" style="display:none"><h3>Login / Signup</h3><input id="email" placeholder="Email likho - test@gmail.com"><button class="purple" onclick="alert('Welcome to CreatorMall! Dashboard khul gaya.')">Login / Signup</button></div>
 
 <script>
-function openLogin(){document.getElementById('loginModal').style.display='flex'}
-function closeLogin(){document.getElementById('loginModal').style.display='none'}
-function login(){
-let e=document.getElementById('email').value;
-if(!e){alert('Pehle email likho');return}
-closeLogin();
-document.getElementById('home').style.display='none';
-document.getElementById('dash').style.display='block';
-window.scrollTo(0,0);
-}
-function logout(){
-document.getElementById('dash').style.display='none';
-document.getElementById('home').style.display='block';
-}
+let c=0,t=0;
+function addCart(b){c++;t+=49.99;document.getElementById('count').innerText=c;document.getElementById('total').innerText=t.toFixed(2);document.getElementById('cartItems').innerHTML+='<p>✅ Wireless Earbuds - $49.99</p>';b.innerText='Added ✓';}
+function showLogin(){document.getElementById('loginBox').style.display='block';document.getElementById('loginBox').scrollIntoView({behavior:'smooth'});}
 </script>
 </body>
-                    </html>
+</html>
